@@ -3,6 +3,8 @@ name: Daily Briefing Auto Update
 on:
   schedule:
     - cron: '0 0 * * *'
+    - cron: '30 4 * * *'
+    - cron: '30 11 * * *'
   workflow_dispatch:
 
 permissions:
