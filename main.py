@@ -1107,6 +1107,7 @@ def build_html(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <title>个人每日信息简报 · __DATE_STR__</title>
     <script>
         (function () {
@@ -2206,6 +2207,7 @@ def build_html(
             </div>
             <div class="header-right">
                 <div class="header-meta">__WEEKDAY_STR__ · 更新于 __NOW_STR__</div>
+                <button type="button" id="refreshBtn" class="theme-btn" title="强制刷新最新简报">🔄</button>
                 <button type="button" id="themeToggle" class="theme-btn">🌙 深色模式</button>
             </div>
         </header>
@@ -2281,7 +2283,14 @@ def build_html(
 
     <script>
         (function () {
-            // 1. 主题切换与持久化
+            // 1. 强制刷新与主题切换持久化
+            const refreshBtn = document.getElementById("refreshBtn");
+            if (refreshBtn) {
+                refreshBtn.addEventListener("click", () => {
+                    location.href = location.pathname + "?t=" + Date.now();
+                });
+            }
+
             const THEME_KEY = "briefing_theme";
             const themeBtn = document.getElementById("themeToggle");
 
